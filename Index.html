@@ -1,0 +1,811 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Banking & Fintech Product Manager Portfolio | Abbey Bank PLC</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060E18',
+              900: '#0B192C',
+              800: '#132743',
+              700: '#1E3A5F',
+            },
+            electric: {
+              600: '#1550D6',
+              500: '#1D63FF',
+              100: '#DCE7FF',
+              50: '#F0F5FF',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0B192C;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -10px rgba(11, 25, 44, 0.10);
+      border-color: #93B5FF;
+    }
+
+    /* Clean Print / PDF export styles */
+    @media print {
+      header, .no-print, #caseStudyModal, #editProfileModal, #toast {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0B192C !important;
+      }
+      section {
+        break-inside: avoid;
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+      .shadow-xl, .shadow-lg, .shadow-sm {
+        box-shadow: none !important;
+      }
+      .print-navy {
+        background: #0B192C !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#overview" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 flex items-center justify-center text-white shrink-0 shadow-sm">
+          <i data-lucide="layers" class="w-5 h-5 text-electric-500"></i>
+        </div>
+        <div class="truncate">
+          <div id="navName" class="font-display font-bold text-sm sm:text-base text-navy-900 leading-tight truncate">Digital Channels PM</div>
+          <div id="navTitle" class="text-[11px] font-medium text-slate-500 leading-tight truncate">Product Manager • Abbey Bank PLC</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#overview" class="hover:text-electric-500 transition">Overview</a>
+        <a href="#philosophy" class="hover:text-electric-500 transition">How I Work</a>
+        <a href="#case-studies" class="hover:text-electric-500 transition">Case Studies</a>
+        <a href="#capabilities" class="hover:text-electric-500 transition">Capabilities</a>
+        <a href="#impact-2026" class="hover:text-electric-500 transition">2026 Impact</a>
+        <a href="#contact" class="hover:text-electric-500 transition">Contact</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openEditProfile()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-navy-900 hover:bg-slate-50 hover:border-electric-500/50 transition shadow-sm">
+          <i data-lucide="user-cog" class="w-4 h-4 text-electric-500"></i>
+          <span>Edit Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- 1. Hero / Overview Section -->
+    <section id="overview" class="relative overflow-hidden bg-white border-b border-slate-200">
+      <div class="absolute inset-0 bg-dot-grid opacity-50 pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="max-w-3xl space-y-6">
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy-900 tracking-tight leading-[1.08]">
+            Digital Banking <span class="text-electric-500">Product Manager</span>
+          </h1>
+
+          <p id="heroBio" class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Product Manager at Abbey Bank PLC specializing in <strong>Retail Digital Channels</strong>, who turns user needs and pain points, complex regulatory and technical requirements into fast, self-service banking experiences that drive measurable growth.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+            <a href="#case-studies" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition shadow-sm">
+              <span>Explore Case Studies</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <button onclick="openEditProfile()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-navy-900 text-sm font-semibold hover:border-electric-500 hover:text-electric-600 transition">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+              <span>Edit Profile</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Key 2026 KPI Strip -->
+    <section class="bg-slate-50 border-b border-slate-200 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0 border border-electric-100">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 leading-none">3x</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1.5">AbbeyUSSD Transaction Value Growth</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0 border border-electric-100">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 leading-none">80%</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1.5">Monthly Budget Target Maintained</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0 border border-electric-100">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 leading-none">5 min</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1.5">AbbeyMobile Onboarding TAT</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0 border border-electric-100">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 leading-none">2 min</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1.5">AbbeyUSSD Onboarding TAT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5. How I Work (Product Philosophy) Section -->
+    <section id="philosophy" class="bg-white border-b border-slate-200 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-widest text-electric-500 mb-1.5">Product Philosophy</div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">How I Work</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">A repeatable operating model built for regulated digital banking environments.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Pillar 1 -->
+          <div class="bg-slate-50/70 rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">Discovery-Driven</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Grounding roadmap priorities in user behavior, support ticket root-cause analysis, and funnel drop-off data rather than intuition.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-slate-50/70 rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">Compliance-by-Design</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Turning complex regulatory and security mandates into seamless, self-service flows early in the product lifecycle.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-slate-50/70 rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="line-chart" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">Outcome-Obsessed</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Measuring success by adoption, turnaround time (TAT), operational leverage, and revenue impact—not just features shipped.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Filterable Case Studies Section -->
+    <section id="case-studies" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-electric-500 mb-1.5">Selected Work</div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">Product Case Studies</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Click any card to explore the problem discovery, product trade-offs, stakeholder alignment, and outcomes.</p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-print" id="channelFilters">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Case Study Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="caseStudiesGrid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- 4. Product Capabilities Grid -->
+    <section id="capabilities" class="bg-slate-50 border-y border-slate-200 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-widest text-electric-500 mb-1.5">Core Strengths</div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">Product Capabilities</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Proven execution across strategy, digital channels, and API ecosystems.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Capability 1 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">Product Requirements &amp; Strategy</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>BRDs, FRDs &amp; User Workflows</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Prioritized Release Roadmaps</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Cross-Functional Delivery</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Stakeholder Alignment</li>
+            </ul>
+          </div>
+
+          <!-- Capability 2 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">Digital Channels &amp; Onboarding</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>AbbeyMobile (iOS &amp; Android)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>AbbeyUSSD (*5103#)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>TAT Reduction &amp; NIN Onboarding</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Real-Time Push Notifications</li>
+            </ul>
+          </div>
+
+          <!-- Capability 3 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="server" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">API &amp; BaaS Integrations</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Abbey Meta (BaaS Platform)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Middleware &amp; API Orchestration</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>BaaS Partner Portal Design</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Virtual Accounts &amp; Secret Keys</li>
+            </ul>
+          </div>
+
+          <!-- Capability 4 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 card-hover">
+            <div class="w-11 h-11 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center mb-4 border border-electric-100">
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-navy-900 mb-2">Self-Service &amp; Operational Efficiency</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>USSD Card Activation</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Self-Service Limit Increases</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Branch Visit &amp; Ticket Deflection</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-electric-500"></span>Client Autonomy &amp; Governance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 2026 Impact Snapshot Section -->
+    <section id="impact-2026" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="print-navy rounded-3xl bg-navy-900 text-white p-6 sm:p-10 shadow-xl border border-navy-700/50 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-[11px] font-bold uppercase tracking-widest mb-2">
+              2026 Impact Snapshot • Executive Summary
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">Key Wins Delivered Across Digital Channels</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-electric-500 text-white text-xs sm:text-sm font-semibold hover:bg-electric-600 transition shadow-sm">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print / Save as PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-bold text-blue-300 mb-1">01 • AbbeyMobile</div>
+            <div class="font-display font-bold text-sm mb-1">AbbeyMobile 2.9.3 &amp; 2.9.4</div>
+            <p class="text-xs text-slate-300 leading-relaxed">NIN onboarding, 3rd-party account opening, real-time push alerts, bank validation, and 5-min onboarding TAT.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-bold text-blue-300 mb-1">02 • AbbeyUSSD</div>
+            <div class="font-display font-bold text-sm mb-1">Self-Service &amp; 3x Growth</div>
+            <p class="text-xs text-slate-300 leading-relaxed">2-min onboarding TAT, card activation &amp; limit increase on *5103#, 3x value growth, and 80% budget target hit.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs font-bold text-blue-300 mb-1">03 • Abbey Meta (BaaS Platform)</div>
+            <div class="font-display font-bold text-sm mb-1">Customer-Facing Self-Service Portal</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Defined requirements for virtual account visibility, secret key resets, transactions, and API docs self-service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Contact / Footer Section -->
+  <footer id="contact" class="bg-navy-900 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div class="space-y-2 max-w-md">
+        <div class="font-display font-extrabold text-xl sm:text-2xl">Let's build impactful digital banking products.</div>
+        <p class="text-slate-400 text-sm">Open to connecting with fintech leaders, product teams, and engineering collaborators.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
+          <i data-lucide="mail" class="w-4 h-4 text-electric-500 shrink-0"></i>
+          <span id="footerEmail" class="text-sm text-slate-200 truncate">youremail@example.com</span>
+          <button onclick="copyEmail()" class="ml-2 px-2.5 py-1 rounded-lg bg-electric-500 hover:bg-electric-600 text-white text-xs font-semibold transition shrink-0 no-print">
+            Copy Email
+          </button>
+        </div>
+
+        <a id="footerLinkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-semibold hover:bg-white/20 transition no-print">
+          <i data-lucide="linkedin" class="w-4 h-4 text-blue-300"></i>
+          <span>LinkedIn Profile</span>
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-slate-500">
+      <span id="footerCopyName">Digital Channels PM</span> • Abbey Bank PLC • 2026 Portfolio
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-slate-200">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-sm px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 z-10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalChannelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-electric-50 text-electric-600 border border-electric-100 shrink-0"></span>
+          <h3 id="modalCaseTitle" class="font-display font-bold text-lg text-navy-900 truncate"></h3>
+        </div>
+        <button onclick="closeCaseModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Problem & Discovery -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-electric-500"></i>
+            Problem &amp; Discovery
+          </div>
+          <p id="modalProblem" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Key Product Decisions & Trade-offs -->
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="git-branch" class="w-3.5 h-3.5 text-electric-500"></i>
+            Key Product Decisions &amp; Trade-offs
+          </div>
+          <ul id="modalDecisions" class="space-y-2.5 text-sm text-slate-700"></ul>
+        </div>
+
+        <!-- Cross-Functional & Stakeholder Alignment -->
+        <div class="bg-slate-50/80 rounded-2xl p-4 border border-slate-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-electric-500"></i>
+            Cross-Functional &amp; Stakeholder Alignment
+          </div>
+          <p id="modalStakeholders" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Optional Scope of Work Table (used by AbbeyMobile 2.9.3) -->
+        <div id="modalScopeContainer" class="hidden">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-electric-500"></i>
+            AbbeyMobile 2.9.3 Scope of Work (6 Features)
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-slate-50 border-b border-slate-200 text-navy-900">
+                <tr>
+                  <th class="px-3 py-2.5 font-bold w-12 text-center">S/N</th>
+                  <th class="px-3 py-2.5 font-bold w-1/3">Feature</th>
+                  <th class="px-3 py-2.5 font-bold">Description</th>
+                </tr>
+              </thead>
+              <tbody id="modalScopeBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Business & Operational Outcomes -->
+        <div class="bg-electric-50 rounded-2xl p-5 border border-electric-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-electric-600 mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+            Business &amp; Operational Outcomes
+          </div>
+          <ul id="modalOutcomes" class="space-y-2 text-sm font-medium text-navy-900 leading-relaxed"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-navy-900">Edit Portfolio Profile</h3>
+        <button onclick="closeEditProfile()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-200/60 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveProfile(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+          <input type="text" id="inputName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Title</label>
+          <input type="text" id="inputTitle" required placeholder="Product Manager • Abbey Bank PLC" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+          <input type="email" id="inputEmail" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">LinkedIn URL</label>
+          <input type="url" id="inputLinkedin" required placeholder="https://www.linkedin.com/in/yourprofile" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeEditProfile()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-electric-500 text-white hover:bg-electric-600 transition">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PROFILE_KEY = 'abbey_pm_portfolio_profile_v2';
+
+    const DEFAULT_PROFILE = {
+      name: 'Digital Channels PM',
+      title: 'Product Manager • Abbey Bank PLC',
+      email: 'youremail@example.com',
+      linkedin: 'https://www.linkedin.com'
+    };
+
+    const CHANNELS = ['All', 'AbbeyMobile', 'AbbeyUSSD', 'Abbey Meta (BaaS)'];
+
+    const CASE_STUDIES = [
+      {
+        id: 'cs1',
+        channel: 'AbbeyMobile',
+        icon: 'smartphone',
+        title: 'AbbeyMobile 2.9.3 & 2.9.4',
+        summary: 'Revamped the mobile banking experience to cut onboarding TAT to 5 minutes, add NIN verification, 3rd-party account opening, and real-time push alerts.',
+        metric: '5 min Onboarding TAT',
+        problem: 'Funnel reviews and support ticket analysis showed drop-offs during mobile onboarding due to lengthy KYC steps, repeated transfer errors from manual bank selection, and recurring customer complaints around delayed third-party SMS transaction alerts.',
+        decisions: [
+          'Prioritized NIN verification, real-time bank validation, and automated beneficiary caching ahead of lower-impact UI tweaks to maximize onboarding conversion and reduce transfer errors.',
+          'Deferred secondary enhancements (such as labelling updates and minor reporting views) to protect the 2.9.3/2.9.4 release window and ship high-leverage security and onboarding flows first.',
+          'Introduced in-app push notifications with opt-in/opt-out controls to decouple critical transaction alerts from unreliable third-party SMS gateways.'
+        ],
+        stakeholders: 'Partnered closely with Compliance and Internal Control to embed NIN verification and facial-validation password resets safely; aligned Operations on self-service recovery workflows to deflect tickets; collaborated with Engineering and QA to hit phased release milestones; reported adoption and TAT progress to Executive Management.',
+        scopeOfWork: [
+          {
+            sn: 1,
+            feature: 'Revamped Onboarding Flow',
+            description: 'Integrated NIN verification and automated staff referral-code domiciliation to streamline KYC compliance, reduce drop-offs, and accelerate customer acquisition.'
+          },
+          {
+            sn: 2,
+            feature: 'Security Enhancement',
+            description: 'Redesigned the password recovery flow with facial validation and transaction PIN authentication, enabling secure, instant self-service resets while reducing support tickets.'
+          },
+          {
+            sn: 3,
+            feature: 'Account Tier Badge',
+            description: 'Introduced clear Account Tier Badges with feature and limit breakdowns to improve transparency and drive proactive tier upgrades.'
+          },
+          {
+            sn: 4,
+            feature: 'Automatic Bank Validation',
+            description: 'Implemented instant account-number lookup against cached beneficiary data with visual confirmation indicators to minimize transfer errors and mitigate fraud.'
+          },
+          {
+            sn: 5,
+            feature: 'Automatically Save Beneficiary Details After a Successful Transaction',
+            description: 'Automatically stored validated name enquiry details after successful transfers to remove repetitive steps and deliver faster repeat payments.'
+          },
+          {
+            sn: 6,
+            feature: 'Third Party Account Opening',
+            description: 'Empowered existing mobile users to onboard new customers directly within the app, turning the retail channel into a scalable acquisition lever.'
+          }
+        ],
+        outcomes: [
+          'Drove AbbeyMobile onboarding turnaround time (TAT) down to 5 minutes.',
+          'Spearheaded the 2.9.3 & 2.9.4 revamp and real-time push notifications, reducing complaints tied to delayed third-party SMS alerts [insert % drop if available].',
+          'Prioritized transfer-accuracy safeguards (Automatic Bank Validation & Beneficiary Caching) to lower failed-transfer support enquiries [insert metric if available].'
+        ]
+      },
+      {
+        id: 'cs2',
+        channel: 'AbbeyUSSD',
+        icon: 'credit-card',
+        title: 'AbbeyUSSD (*5103#) Self-Service & Growth',
+        summary: 'Expanded self-service capabilities on *5103# with debit card activation and transaction limit increases while driving 3x transaction value growth.',
+        metric: '3x Value • 80% Budget Hit',
+        problem: 'Underserved customers without smartphones relied on branch visits or manual support tickets to activate debit cards and increase transaction limits—creating high friction, slower adoption, and unnecessary operational overhead.',
+        decisions: [
+          'Prioritized debit card activation and self-service limit increases inside *5103# over smartphone-only features to widen financial inclusion and immediately deflect branch traffic.',
+          'Designed concise, low-step USSD menu flows to minimize session timeouts and drop-offs on feature phones and low-bandwidth networks.',
+          'Balanced user convenience with risk controls by embedding strict PIN/identity verification thresholds into the self-service limit-increase flow.'
+        ],
+        stakeholders: 'Aligned Compliance, Risk, and Internal Control on tiered limit-increase guardrails; partnered with Operations and Branch Teams to migrate manual requests to self-service; worked with Engineering and USSD aggregator partners on session reliability; tracked monthly budget performance with Executive Management.',
+        outcomes: [
+          'Drove AbbeyUSSD transaction value up by 3x while consistently maintaining an 80% monthly budget target hit.',
+          'Cut AbbeyUSSD onboarding turnaround time (TAT) to 2 minutes.',
+          'Spearheaded self-service card activation and limit increases on *5103#, reducing branch visits and manual support requests [insert % deflection if available].'
+        ]
+      },
+      {
+        id: 'cs4',
+        channel: 'Abbey Meta (BaaS)',
+        icon: 'server',
+        title: 'Abbey Meta (BaaS Platform) – Customer-Facing Self-Service Portal',
+        summary: 'Conceptualized and defined the self-service partner portal for Abbey Meta (Abbey’s Banking-as-a-Service platform) to independently manage API banking activities.',
+        metric: 'Partner Self-Service Portal',
+        problem: 'BaaS partner organisations depended heavily on Abbey Bank’s internal technical and support teams for routine operational tasks—such as checking virtual accounts, resetting client secret keys, and accessing API documentation—slowing partner integration and consuming internal bandwidth.',
+        decisions: [
+          'Defined a phased MVP centered on high-frequency self-service workflows (transaction visibility, organisation-linked virtual accounts, client secret key management/reset, password management, and API docs) rather than over-building complex analytics upfront.',
+          'Prioritized role-aware security and credential-reset safeguards to keep partner autonomy compliant and auditable.',
+          'Translated complex middleware and API behaviors into intuitive business workflows so both technical and non-technical partner teams could operate independently.'
+        ],
+        stakeholders: 'Aligned Engineering, API/Middleware teams, and Information Security on secret-key lifecycle and access controls; collaborated with Compliance on partner auditability; worked with Business Development and Support Operations to map high-volume partner pain points into the BRD/FRD.',
+        outcomes: [
+          'Defined the end-to-end business requirements and user workflows for the Abbey Meta Customer-Facing Self-Service Portal.',
+          'Empowered partner organisations to independently manage transactions, virtual accounts, client secret keys, and API documentation.',
+          'Reduced operational reliance on internal support teams for routine API banking requests [insert projected % ticket reduction or partner onboarding speed-up if available].'
+        ]
+      }
+    ];
+
+    let profile = JSON.parse(localStorage.getItem(PROFILE_KEY)) || { ...DEFAULT_PROFILE };
+    let activeChannel = 'All';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2400);
+    }
+
+    function applyProfile() {
+      document.getElementById('navName').textContent = profile.name;
+      document.getElementById('navTitle').textContent = profile.title;
+      document.getElementById('footerEmail').textContent = profile.email;
+      document.getElementById('footerLinkedin').href = profile.linkedin;
+      document.getElementById('footerCopyName').textContent = profile.name;
+    }
+
+    function openEditProfile() {
+      document.getElementById('inputName').value = profile.name;
+      document.getElementById('inputTitle').value = profile.title;
+      document.getElementById('inputEmail').value = profile.email;
+      document.getElementById('inputLinkedin').value = profile.linkedin;
+      const modal = document.getElementById('editProfileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditProfile() {
+      const modal = document.getElementById('editProfileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      profile = {
+        name: document.getElementById('inputName').value.trim(),
+        title: document.getElementById('inputTitle').value.trim(),
+        email: document.getElementById('inputEmail').value.trim(),
+        linkedin: document.getElementById('inputLinkedin').value.trim()
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      applyProfile();
+      closeEditProfile();
+      showToast('Profile updated');
+    }
+
+    function copyEmail() {
+      const text = profile.email;
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast('Email copied to clipboard');
+    }
+
+    function renderFilters() {
+      document.getElementById('channelFilters').innerHTML = CHANNELS.map(ch => {
+        const active = ch === activeChannel;
+        return `
+          <button onclick="setChannel('${ch}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+            active
+              ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-electric-500/40 hover:text-navy-900'
+          }">${ch}</button>
+        `;
+      }).join('');
+    }
+
+    function setChannel(ch) {
+      activeChannel = ch;
+      renderFilters();
+      renderCaseStudies();
+    }
+
+    function renderCaseStudies() {
+      const grid = document.getElementById('caseStudiesGrid');
+      const items = activeChannel === 'All' ? CASE_STUDIES : CASE_STUDIES.filter(c => c.channel === activeChannel);
+
+      grid.innerHTML = items.map(c => `
+        <article onclick="openCaseModal('${c.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between card-hover group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center border border-electric-100 shrink-0">
+                <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-navy-900 border border-slate-200">${c.channel}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 leading-snug mb-2 group-hover:text-electric-600 transition-colors">${c.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">${c.summary}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 bg-electric-50 px-3 py-1 rounded-full border border-electric-100">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              ${c.metric}
+            </span>
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-navy-900 transition">
+              Read case study <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function openCaseModal(id) {
+      const c = CASE_STUDIES.find(item => item.id === id);
+      if (!c) return;
+      document.getElementById('modalChannelBadge').textContent = c.channel;
+      document.getElementById('modalCaseTitle').textContent = c.title;
+      document.getElementById('modalProblem').textContent = c.problem;
+
+      document.getElementById('modalDecisions').innerHTML = c.decisions.map(d => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-electric-500 shrink-0 mt-0.5"></i>
+          <span>${d}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('modalStakeholders').textContent = c.stakeholders;
+
+      const scopeContainer = document.getElementById('modalScopeContainer');
+      const scopeBody = document.getElementById('modalScopeBody');
+      if (c.scopeOfWork && c.scopeOfWork.length) {
+        scopeBody.innerHTML = c.scopeOfWork.map(item => `
+          <tr class="hover:bg-slate-50/70 transition-colors">
+            <td class="px-3 py-2.5 font-bold text-slate-500 text-center align-top">${item.sn}</td>
+            <td class="px-3 py-2.5 font-semibold text-navy-900 align-top">${item.feature}</td>
+            <td class="px-3 py-2.5 text-slate-600 leading-relaxed align-top">${item.description}</td>
+          </tr>
+        `).join('');
+        scopeContainer.classList.remove('hidden');
+      } else {
+        scopeBody.innerHTML = '';
+        scopeContainer.classList.add('hidden');
+      }
+
+      document.getElementById('modalOutcomes').innerHTML = c.outcomes.map(o => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-electric-600 shrink-0 mt-0.5"></i>
+          <span>${o}</span>
+        </li>
+      `).join('');
+
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modals on backdrop click
+    document.getElementById('caseStudyModal').addEventListener('click', function (e) {
+      if (e.target === this) closeCaseModal();
+    });
+    document.getElementById('editProfileModal').addEventListener('click', function (e) {
+      if (e.target === this) closeEditProfile();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyProfile();
+      renderFilters();
+      renderCaseStudies();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
