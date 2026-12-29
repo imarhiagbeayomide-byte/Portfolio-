@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Imarhiagbe Jeffrey | Digital Product Manager</title>
+  <title>Imarhiagbe Jeffrey | Digital Banking Product Manager Portfolio</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -61,7 +61,7 @@
 
     /* Clean Print / PDF export styles */
     @media print {
-      header, .no-print, #caseStudyModal, #editProfileModal, #toast {
+      header, .no-print, #caseStudyModal, #toast {
         display: none !important;
       }
       body {
@@ -95,8 +95,8 @@
           <i data-lucide="layers" class="w-5 h-5 text-electric-500"></i>
         </div>
         <div class="truncate">
-          <div id="navName" class="font-display font-bold text-sm sm:text-base text-navy-900 leading-tight truncate">Digital Channels PM</div>
-          <div id="navTitle" class="text-[11px] font-medium text-slate-500 leading-tight truncate">Product Manager • Abbey Bank PLC</div>
+          <div id="navName" class="font-display font-bold text-sm sm:text-base text-navy-900 leading-tight truncate">Imarhiagbe Jeffrey</div>
+          <div id="navTitle" class="text-[11px] font-medium text-slate-500 leading-tight truncate">Product Manager</div>
         </div>
       </a>
 
@@ -109,7 +109,9 @@
         <a href="#impact-2026" class="hover:text-electric-500 transition">2026 Impact</a>
         <a href="#contact" class="hover:text-electric-500 transition">Contact</a>
       </nav>
-      
+    </div>
+  </header>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transition-all duration-300 translate-y-2 opacity-0">
     <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium">
@@ -131,7 +133,7 @@
           </h1>
 
           <p id="heroBio" class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Product Manager at Abbey Bank PLC with over two years experience specializing in <strong>Retail Digital Channels</strong>, who turns user needs and pain points into digital solutions, complex regulatory and technical requirements into fast, self-service banking experiences that drive measurable growth.
+            Product Manager at Abbey Bank PLC with over two years experience specializing in <strong>Retail Digital Channels</strong>, who turns user needs and pain points,complex regulatory and technical requirements into digital solutions, fast, self-service banking experiences that drive measurable growth.
           </p>
 
           <!-- CTAs -->
@@ -139,6 +141,7 @@
             <a href="#case-studies" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition shadow-sm">
               <span>Explore Case Studies</span>
               <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -379,13 +382,13 @@
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5">
           <i data-lucide="mail" class="w-4 h-4 text-electric-500 shrink-0"></i>
-          <span id="footerEmail" class="text-sm text-slate-200 truncate">youremail@example.com</span>
+          <span id="footerEmail" class="text-sm text-slate-200 truncate">imarhiagbeayomide@gmail.com</span>
           <button onclick="copyEmail()" class="ml-2 px-2.5 py-1 rounded-lg bg-electric-500 hover:bg-electric-600 text-white text-xs font-semibold transition shrink-0 no-print">
             Copy Email
           </button>
         </div>
 
-        <a id="footerLinkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+        <a id="footerLinkedin" href="https://www.linkedin.com/in/imarhiagbejeffrey" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-semibold hover:bg-white/20 transition no-print">
           <i data-lucide="linkedin" class="w-4 h-4 text-blue-300"></i>
           <span>LinkedIn Profile</span>
@@ -393,7 +396,7 @@
       </div>
     </div>
     <div class="border-t border-white/10 py-4 text-center text-xs text-slate-500">
-      <span id="footerCopyName">Digital Channels PM</span> • Abbey Bank PLC • 2026 Portfolio
+      <span id="footerCopyName">Imarhiagbe Jeffrey</span> • Abbey Bank PLC • 2026 Portfolio
     </div>
   </footer>
 
@@ -470,48 +473,12 @@
     </div>
   </div>
 
-  <!-- Edit Profile Modal -->
-  <div id="editProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
-      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg text-navy-900">Edit Portfolio Profile</h3>
-        <button onclick="closeEditProfile()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-200/60 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form onsubmit="saveProfile(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
-          <input type="text" id="inputName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Title</label>
-          <input type="text" id="inputTitle" required placeholder="Product Manager • Abbey Bank PLC" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
-          <input type="email" id="inputEmail" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">LinkedIn URL</label>
-          <input type="url" id="inputLinkedin" required placeholder="https://www.linkedin.com/in/yourprofile" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-500/30 focus:border-electric-500" />
-        </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeEditProfile()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-electric-500 text-white hover:bg-electric-600 transition">Save Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
-    const PROFILE_KEY = 'abbey_pm_portfolio_profile_v2';
-
-    const DEFAULT_PROFILE = {
-      name: 'Digital Channels PM',
+    const PROFILE = {
+      name: 'Imarhiagbe Jeffrey',
       title: 'Product Manager • Abbey Bank PLC',
-      email: 'youremail@example.com',
-      linkedin: 'https://www.linkedin.com'
+      email: 'imarhiagbeayomide@gmail.com',
+      linkedin: 'https://www.linkedin.com/in/imarhiagbejeffrey'
     };
 
     const CHANNELS = ['All', 'AbbeyMobile', 'AbbeyUSSD', 'Abbey Meta (BaaS)'];
@@ -611,7 +578,6 @@
       }
     ];
 
-    let profile = JSON.parse(localStorage.getItem(PROFILE_KEY)) || { ...DEFAULT_PROFILE };
     let activeChannel = 'All';
 
     function showToast(msg) {
@@ -626,47 +592,16 @@
     }
 
     function applyProfile() {
-      document.getElementById('navName').textContent = profile.name;
-      document.getElementById('navTitle').textContent = profile.title;
-      document.getElementById('footerEmail').textContent = profile.email;
-      document.getElementById('footerLinkedin').href = profile.linkedin;
-      document.getElementById('footerCopyName').textContent = profile.name;
-    }
-
-    function openEditProfile() {
-      document.getElementById('inputName').value = profile.name;
-      document.getElementById('inputTitle').value = profile.title;
-      document.getElementById('inputEmail').value = profile.email;
-      document.getElementById('inputLinkedin').value = profile.linkedin;
-      const modal = document.getElementById('editProfileModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEditProfile() {
-      const modal = document.getElementById('editProfileModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveProfile(e) {
-      e.preventDefault();
-      profile = {
-        name: document.getElementById('inputName').value.trim(),
-        title: document.getElementById('inputTitle').value.trim(),
-        email: document.getElementById('inputEmail').value.trim(),
-        linkedin: document.getElementById('inputLinkedin').value.trim()
-      };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      applyProfile();
-      closeEditProfile();
-      showToast('Profile updated');
+      document.getElementById('navName').textContent = PROFILE.name;
+      document.getElementById('navTitle').textContent = PROFILE.title;
+      document.getElementById('footerEmail').textContent = PROFILE.email;
+      document.getElementById('footerLinkedin').href = PROFILE.linkedin;
+      document.getElementById('footerCopyName').textContent = PROFILE.name;
     }
 
     function copyEmail() {
-      const text = profile.email;
       const el = document.createElement('textarea');
-      el.value = text;
+      el.value = PROFILE.email;
       document.body.appendChild(el);
       el.select();
       document.execCommand('copy');
@@ -775,12 +710,8 @@
       modal.classList.remove('flex');
     }
 
-    // Close modals on backdrop click
     document.getElementById('caseStudyModal').addEventListener('click', function (e) {
       if (e.target === this) closeCaseModal();
-    });
-    document.getElementById('editProfileModal').addEventListener('click', function (e) {
-      if (e.target === this) closeEditProfile();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
