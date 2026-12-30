@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Imarhiagbe Jeffrey | Digital Banking Product Manager Portfolio</title>
+  <meta name="description" content="Product Manager at Abbey Bank PLC specializing in Retail Digital Channels—AbbeyMobile, AbbeyUSSD (*5103#), and Abbey Meta (BaaS)." />
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:title" content="Imarhiagbe Jeffrey | Digital Banking Product Manager" />
+  <meta property="og:description" content="Case studies, KPIs, and product outcomes across AbbeyMobile, AbbeyUSSD (*5103#), and Abbey Meta (BaaS) at Abbey Bank PLC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://productportfolio-imarhiagbejeffrey.netlify.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Imarhiagbe Jeffrey | Digital Banking Product Manager" />
+  <meta name="twitter:description" content="Case studies and outcomes across Retail Digital Channels at Abbey Bank PLC." />
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B192C'/%3E%3Cpath d='M32 16L16 24l16 8 16-8-16-8zm-16 16l16 8 16-8m-32 8l16 8 16-8' fill='none' stroke='%231D63FF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -109,7 +120,23 @@
         <a href="#impact-2026" class="hover:text-electric-500 transition">2026 Impact</a>
         <a href="#contact" class="hover:text-electric-500 transition">Contact</a>
       </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-xl text-navy-900 hover:bg-slate-100 transition no-print">
+        <i id="menuIconOpen" data-lucide="menu" class="w-5 h-5"></i>
+        <i id="menuIconClose" data-lucide="x" class="w-5 h-5 hidden"></i>
+      </button>
     </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <nav id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 no-print">
+      <a href="#overview" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-electric-500 transition">Overview</a>
+      <a href="#philosophy" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-electric-500 transition">How I Work</a>
+      <a href="#case-studies" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-electric-500 transition">Case Studies</a>
+      <a href="#capabilities" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-electric-500 transition">Capabilities</a>
+      <a href="#impact-2026" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-electric-500 transition">2026 Impact</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-electric-500 transition">Contact</a>
+    </nav>
   </header>
 
   <!-- Toast Notification -->
@@ -128,12 +155,17 @@
       <div class="absolute inset-0 bg-dot-grid opacity-50 pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
         <div class="max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-50 border border-electric-100 text-electric-600 text-xs font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-electric-500"></span>
+            <span>Imarhiagbe Jeffrey • Abbey Bank PLC</span>
+          </div>
+
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy-900 tracking-tight leading-[1.08]">
             Digital Banking <span class="text-electric-500">Product Manager</span>
           </h1>
 
           <p id="heroBio" class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Product Manager at Abbey Bank PLC with over two years experience specializing in <strong>Retail Digital Channels</strong>, who turns user needs and pain points,complex regulatory and technical requirements into digital solutions, fast, self-service banking experiences that drive measurable growth.
+            Product Manager at Abbey Bank PLC with over two years of experience specializing in <strong>Retail Digital Channels</strong>—turning user pain points, complex regulations, and technical requirements into fast, self-service banking experiences that drive measurable growth.
           </p>
 
           <!-- CTAs -->
@@ -167,7 +199,7 @@
             </div>
             <div>
               <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 leading-none">80%</div>
-              <div class="text-xs font-semibold text-slate-600 mt-1.5">Monthly Budget Target Maintained</div>
+              <div class="text-xs font-semibold text-slate-600 mt-1.5">Avg. Monthly Budget Attainment</div>
             </div>
           </div>
 
@@ -358,7 +390,7 @@
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
             <div class="text-xs font-bold text-blue-300 mb-1">02 • AbbeyUSSD</div>
             <div class="font-display font-bold text-sm mb-1">Self-Service &amp; 3x Growth</div>
-            <p class="text-xs text-slate-300 leading-relaxed">2-min onboarding TAT, card activation &amp; limit increase on *5103#, 3x value growth, and 80% budget target hit.</p>
+            <p class="text-xs text-slate-300 leading-relaxed">2-min onboarding TAT, card activation &amp; limit increase on *5103#, 3x value growth, and 80% avg. monthly budget attainment.</p>
           </div>
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
             <div class="text-xs font-bold text-blue-300 mb-1">03 • Abbey Meta (BaaS Platform)</div>
@@ -390,7 +422,9 @@
 
         <a id="footerLinkedin" href="https://www.linkedin.com/in/imarhiagbejeffrey" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-semibold hover:bg-white/20 transition no-print">
-          <i data-lucide="linkedin" class="w-4 h-4 text-blue-300"></i>
+          <svg class="w-4 h-4 text-blue-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
           <span>LinkedIn Profile</span>
         </a>
       </div>
@@ -401,14 +435,14 @@
   </footer>
 
   <!-- Case Study Detail Modal -->
-  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+  <div id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalCaseTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="sticky top-0 bg-white/95 backdrop-blur-sm px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 z-10">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="modalChannelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-electric-50 text-electric-600 border border-electric-100 shrink-0"></span>
           <h3 id="modalCaseTitle" class="font-display font-bold text-lg text-navy-900 truncate"></h3>
         </div>
-        <button onclick="closeCaseModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition shrink-0">
+        <button id="closeModalBtn" onclick="closeCaseModal()" aria-label="Close case study modal" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -476,7 +510,7 @@
   <script>
     const PROFILE = {
       name: 'Imarhiagbe Jeffrey',
-      title: 'Product Manager • Abbey Bank PLC',
+      title: 'Product Manager',
       email: 'imarhiagbeayomide@gmail.com',
       linkedin: 'https://www.linkedin.com/in/imarhiagbejeffrey'
     };
@@ -486,6 +520,7 @@
     const CASE_STUDIES = [
       {
         id: 'cs1',
+        featured: true,
         channel: 'AbbeyMobile',
         icon: 'smartphone',
         title: 'AbbeyMobile 2.9.3 & 2.9.4',
@@ -532,17 +567,18 @@
         ],
         outcomes: [
           'Drove AbbeyMobile onboarding turnaround time (TAT) down to 5 minutes.',
-          'Spearheaded the 2.9.3 & 2.9.4 revamp and real-time push notifications, reducing complaints tied to delayed third-party SMS alerts [insert % drop if available].',
-          'Prioritized transfer-accuracy safeguards (Automatic Bank Validation & Beneficiary Caching) to lower failed-transfer support enquiries [insert metric if available].'
+          'Spearheaded the 2.9.3 & 2.9.4 revamp and real-time push notifications, reducing complaints tied to delayed third-party SMS alerts.',
+          'Prioritized transfer-accuracy safeguards (Automatic Bank Validation & Beneficiary Caching) to lower failed-transfer support enquiries.'
         ]
       },
       {
         id: 'cs2',
+        featured: false,
         channel: 'AbbeyUSSD',
         icon: 'credit-card',
         title: 'AbbeyUSSD (*5103#) Self-Service & Growth',
         summary: 'Expanded self-service capabilities on *5103# with debit card activation and transaction limit increases while driving 3x transaction value growth.',
-        metric: '3x Value • 80% Budget Hit',
+        metric: '3x Value • 80% Budget Attainment',
         problem: 'Underserved customers without smartphones relied on branch visits or manual support tickets to activate debit cards and increase transaction limits—creating high friction, slower adoption, and unnecessary operational overhead.',
         decisions: [
           'Prioritized debit card activation and self-service limit increases inside *5103# over smartphone-only features to widen financial inclusion and immediately deflect branch traffic.',
@@ -551,13 +587,14 @@
         ],
         stakeholders: 'Aligned Compliance, Risk, and Internal Control on tiered limit-increase guardrails; partnered with Operations and Branch Teams to migrate manual requests to self-service; worked with Engineering and USSD aggregator partners on session reliability; tracked monthly budget performance with Executive Management.',
         outcomes: [
-          'Drove AbbeyUSSD transaction value up by 3x while consistently maintaining an 80% monthly budget target hit.',
+          'Drove AbbeyUSSD transaction value up by 3x while consistently maintaining 80% average monthly budget attainment.',
           'Cut AbbeyUSSD onboarding turnaround time (TAT) to 2 minutes.',
-          'Spearheaded self-service card activation and limit increases on *5103#, reducing branch visits and manual support requests [insert % deflection if available].'
+          'Spearheaded self-service card activation and limit increases on *5103#, reducing branch visits and manual support requests.'
         ]
       },
       {
         id: 'cs4',
+        featured: false,
         channel: 'Abbey Meta (BaaS)',
         icon: 'server',
         title: 'Abbey Meta (BaaS Platform) – Customer-Facing Self-Service Portal',
@@ -573,12 +610,30 @@
         outcomes: [
           'Defined the end-to-end business requirements and user workflows for the Abbey Meta Customer-Facing Self-Service Portal.',
           'Empowered partner organisations to independently manage transactions, virtual accounts, client secret keys, and API documentation.',
-          'Reduced operational reliance on internal support teams for routine API banking requests [insert projected % ticket reduction or partner onboarding speed-up if available].'
+          'Reduced operational reliance on internal support teams for routine API banking requests.'
         ]
       }
     ];
 
     let activeChannel = 'All';
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isHidden = menu.classList.toggle('hidden');
+      document.getElementById('menuIconOpen').classList.toggle('hidden', !isHidden);
+      document.getElementById('menuIconClose').classList.toggle('hidden', isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      menu.classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -632,29 +687,41 @@
       const grid = document.getElementById('caseStudiesGrid');
       const items = activeChannel === 'All' ? CASE_STUDIES : CASE_STUDIES.filter(c => c.channel === activeChannel);
 
-      grid.innerHTML = items.map(c => `
-        <article onclick="openCaseModal('${c.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between card-hover group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center border border-electric-100 shrink-0">
-                <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+      grid.innerHTML = items.map(c => {
+        const spanClass = (activeChannel === 'All' && c.featured) ? 'md:col-span-2' : '';
+        return `
+          <article
+            onclick="openCaseModal('${c.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseModal('${c.id}');}"
+            tabindex="0"
+            role="button"
+            aria-label="Open case study: ${c.title}"
+            class="cursor-pointer bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between card-hover group focus:outline-none focus:ring-2 focus:ring-electric-500/50 ${spanClass}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center border border-electric-100 shrink-0">
+                  <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${c.featured && activeChannel === 'All' ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-electric-50 text-electric-600 border border-electric-100">Featured</span>' : ''}
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-navy-900 border border-slate-200">${c.channel}</span>
+                </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-navy-900 border border-slate-200">${c.channel}</span>
+              <h3 class="font-display font-bold text-lg text-navy-900 leading-snug mb-2 group-hover:text-electric-600 transition-colors">${c.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">${c.summary}</p>
             </div>
-            <h3 class="font-display font-bold text-lg text-navy-900 leading-snug mb-2 group-hover:text-electric-600 transition-colors">${c.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-5">${c.summary}</p>
-          </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 bg-electric-50 px-3 py-1 rounded-full border border-electric-100">
-              <i data-lucide="award" class="w-3.5 h-3.5"></i>
-              ${c.metric}
-            </span>
-            <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-navy-900 transition">
-              Read case study <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </span>
-          </div>
-        </article>
-      `).join('');
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 bg-electric-50 px-3 py-1 rounded-full border border-electric-100">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                ${c.metric}
+              </span>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 group-hover:text-navy-900 transition">
+                Read case study <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
 
       lucide.createIcons();
     }
@@ -701,6 +768,7 @@
       const modal = document.getElementById('caseStudyModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.getElementById('closeModalBtn').focus();
       lucide.createIcons();
     }
 
@@ -712,6 +780,13 @@
 
     document.getElementById('caseStudyModal').addEventListener('click', function (e) {
       if (e.target === this) closeCaseModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeCaseModal();
+        closeMobileMenu();
+      }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
