@@ -134,6 +134,12 @@
       font-size: 13px; font-weight: 600; color: rgba(255,255,255,.88);
     }
     .eyebrow-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(52,215,166,.18); }
+    .hero-id { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%; background: #fff; flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.08), 0 0 0 5px rgba(143,178,255,.45), 0 18px 40px -16px rgba(0,0,0,.6);
+    }
+    @media (min-width: 768px) { .avatar { width: 120px; height: 120px; } .hero-id { gap: 20px; } }
     .hero h1 { color: #fff; font-weight: 800; font-size: clamp(2.35rem, 7.5vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; margin: 22px 0 20px; }
     .hero h1 .accent { display: block; background: linear-gradient(90deg, #6E9BFF, var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero-bio { font-size: clamp(1rem, 2.2vw, 1.125rem); color: rgba(255,255,255,.74); max-width: 38em; }
@@ -429,7 +435,10 @@
     <section id="overview" class="hero">
       <div class="wrap">
         <div>
-          <span class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Imarhiagbe Jeffrey</span>
+          <div class="hero-id">
+            <img class="avatar" src="headshot.webp" width="480" height="480" alt="Illustrated portrait of Imarhiagbe Jeffrey" decoding="async" fetchpriority="high" />
+            <span class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Imarhiagbe Jeffrey</span>
+          </div>
           <h1>Digital Banking <span class="accent">Product Manager</span></h1>
           <p id="heroBio" class="hero-bio">
             Product Manager at Abbey Bank PLC with over two years of experience specializing in <strong>Retail Digital Channels</strong>—turning user pain points, complex regulations, and technical requirements into fast, self-service banking experiences that drive measurable growth.
