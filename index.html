@@ -185,16 +185,17 @@
     .cs-head { display: grid; gap: 24px; margin-bottom: 32px; }
     @media (min-width: 900px) { .cs-head { grid-template-columns: 1fr auto; align-items: end; } .cs-head .section-head { margin-bottom: 0; } }
     .filters {
-      display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
-      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; max-width: 100%;
+      display: flex; flex-wrap: wrap; gap: 8px;
     }
+    @media (min-width: 900px) { .filters { flex-wrap: nowrap; gap: 6px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); } }
     .filters::-webkit-scrollbar { display: none; }
     .filter {
-      flex-shrink: 0; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent;
+      flex-shrink: 0; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
       font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s;
     }
     .filter:hover { color: var(--ink); }
-    .filter[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    @media (min-width: 900px) { .filter { border-color: transparent; background: transparent; } }
     .cs-grid { display: grid; gap: 20px; }
     @media (min-width: 820px) { .cs-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
     .cs-card {
@@ -638,7 +639,7 @@
     </div>
   </footer>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"><svg class="icon icon-sm"><use href="#i-check-circle"/></svg><span id="toastText">Saved</span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"><svg class="icon icon-sm"><use href="#i-check-circle"/></svg><span id="toastText"></span></div>
 
   <!-- Case Study Detail Dialog -->
   <dialog id="caseDialog" class="cs-dialog" aria-labelledby="modalCaseTitle">
